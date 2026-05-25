@@ -1,24 +1,35 @@
+"use client";
+
 import Link from "next/link";
+import Image from "next/image";
 import PageHero from "@/src/components/Pagehero";
+import { ArrowLeft } from "lucide-react";
 
 function ArticleImage({ src, alt }: { src: string; alt: string }) {
   return (
-    <div className="overflow-hidden rounded-2xl bg-[#EEF2FF]">
-      <img src={src} alt={alt} className="w-full object-cover" />
-    </div>
+    <figure className="my-8 overflow-hidden rounded-[20px] border-2 border-[#E5E7EB] bg-white shadow-sm lg:my-10">
+      <div className="relative aspect-video w-full">
+        {/* Nếu ảnh bị cắt, bạn có thể cân nhắc đổi 'object-cover' thành 'object-contain' */}
+        <Image src={src} alt={alt} fill className="object-cover" />
+      </div>
+    </figure>
   );
 }
 
 function ArticleText({ children }: { children: React.ReactNode }) {
-  return <div className="text-[17px] leading-8 text-[#374151]">{children}</div>;
+  return (
+    <div className="text-[16px] leading-[1.8] text-[#374151] lg:text-[18px] [&>p]:mb-4">
+      {children}
+    </div>
+  );
 }
 
 export default function NoiTruDetail2Page() {
   return (
-    <main className="bg-[#F6F8FC]">
-      {/* HERO */}
+    <main className="bg-[#f8f9fa]">
       <PageHero
         title="KHU NỘI TRÚ"
+        description="Thông tin các hoạt động lưu trú, kiến tập và thực tế tại Khu nội trú của Nhà trường."
         breadcrumbs={[
           { label: "Trang chủ", href: "/" },
           { label: "Nội trú", href: "/ho-tro-hoc-vien/noi-tru" },
@@ -26,25 +37,33 @@ export default function NoiTruDetail2Page() {
         ]}
       />
 
-      {/* CONTENT */}
-      <section className="py-10">
-        <div className="mx-auto max-w-5xl px-4">
-          <div className="rounded-3xl border border-[#E5EAF3] bg-white p-6 shadow-sm md:p-10">
-            {/* TITLE */}
-            <h1 className="text-[28px] font-extrabold leading-tight text-[#1E2A5A] md:text-[34px]">
-              Khu nội trú Trường Cán bộ quản lý giáo dục Thành phố Hồ Chí Minh
-              chào đón các đoàn cán bộ, giảng viên, học viên, sinh viên tham gia
-              kiến tập, thực tế tại Thành phố Hồ Chí Minh
-            </h1>
+      <section className="py-12 lg:py-16">
+        {/* Layout max-w-[1024px] để đoạn văn không bị kéo quá dài, giúp mắt đọc không bị mỏi */}
+        <div className="mx-auto max-w-[1024px] px-4 md:px-6 lg:px-8">
+          <article className="rounded-[32px] border-2 border-[#E5E7EB] border-t-[6px] border-t-[#283890] bg-white p-6 shadow-sm md:p-10 lg:p-12 xl:p-14">
+            
+            {/* BREADCRUMB BÀI VIẾT TẠI CHỖ */}
+            <div className="mb-6 flex items-center gap-3">
+              <span className="inline-block rounded-md bg-[#bf1e2e] px-3 py-1.5 text-[12px] font-black uppercase tracking-wider text-white shadow-sm">
+                Hoạt động nội trú
+              </span>
+            </div>
+
+            {/* TITLE ĐỒNG BỘ */}
+            <div className="border-b border-[#E5E7EB] pb-6">
+              <h1 className="text-[26px] font-bold leading-[1.4] text-[#111827] md:text-[28px] lg:text-[32px]">
+                Khu nội trú Trường Cán bộ quản lý giáo dục Thành phố Hồ Chí Minh
+                chào đón các đoàn cán bộ, giảng viên, học viên, sinh viên tham gia
+                kiến tập, thực tế tại Thành phố Hồ Chí Minh
+              </h1>
+            </div>
 
             <div className="mt-8 space-y-6">
-              {/* IMAGE */}
               <ArticleImage
-                src="/images/noi-tru-2.jpg"
+                src="/images/tin tuc 7/anh_2.jpg" 
                 alt="Khu nội trú nhà C"
               />
 
-              {/* CONTENT */}
               <ArticleText>
                 <p>
                   Được sự quan tâm của Bộ Giáo dục và Đào tạo, nhiều năm qua,
@@ -55,7 +74,7 @@ export default function NoiTruDetail2Page() {
                   Bác.
                 </p>
 
-                <p className="mt-4">
+                <p>
                   Trong tháng 7 năm 2018, một trong những tháng cao điểm với
                   nhiều đoàn khách đến làm việc tại Thành phố Hồ Chí Minh, Khu
                   Nội trú nhà C đã hân hạnh chào đón 9 đoàn khách với hơn 1.300
@@ -67,7 +86,7 @@ export default function NoiTruDetail2Page() {
                   dục tại 32 tỉnh, thành khu vực phía Nam.
                 </p>
 
-                <p className="mt-4">
+                <p>
                   Với mong muốn đáp ứng tối đa nhu cầu của khách lưu trú, trong
                   thời gian tới, Nhà trường đẩy mạnh nâng cao chất lượng dịch vụ
                   theo các tiêu chí: giá cả hợp lý, gọn gàng, sạch sẽ, nhiệt
@@ -76,7 +95,7 @@ export default function NoiTruDetail2Page() {
                   khách lưu trú luôn được đáp ứng một cách tốt nhất.
                 </p>
 
-                <p className="mt-4">
+                <p>
                   Với những cải tiến tích cực, hy vọng trong thời gian tới, Khu
                   nội trú của Trường Cán bộ quản lý giáo dục Thành phố Hồ Chí
                   Minh sẽ liên tục tiếp đón các đoàn khách tới tham quan và làm
@@ -84,23 +103,24 @@ export default function NoiTruDetail2Page() {
                 </p>
               </ArticleText>
 
-              {/* IMAGE BOTTOM */}
               <ArticleImage
-                src="/images/noi-tru-4.jpg"
+                src="/images/tin tuc 7/anh_4.jpg" 
                 alt="Hoạt động nội trú"
               />
             </div>
 
-            {/* BACK */}
-            <div className="mt-10">
+            {/* NÚT QUAY LẠI ĐỒNG BỘ */}
+            <div className="mt-16 border-t border-[#E5E7EB] pt-8">
               <Link
                 href="/ho-tro-hoc-vien/noi-tru"
-                className="inline-flex items-center gap-2 text-[16px] font-semibold text-[#2563EB] transition hover:gap-3"
+                className="group inline-flex items-center gap-2 rounded-xl bg-[#f8f9fa] px-6 py-3 text-[16px] font-bold text-[#4B5563] transition hover:bg-[#bf1e2e] hover:text-white"
               >
-                ← Quay lại danh sách
+                <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
+                Quay lại danh sách
               </Link>
             </div>
-          </div>
+
+          </article>
         </div>
       </section>
     </main>

@@ -1,3 +1,5 @@
+"use client";
+
 import PageHero from "@/src/components/Pagehero";
 import { CheckCircle2 } from "lucide-react";
 
@@ -27,9 +29,9 @@ export default function TamNhinPage() {
   ];
 
   return (
-    <main className="bg-[#F8FAFC]">
+    <main className="bg-[#f8f9fa]">
       <PageHero
-        title="Tầm nhìn – Sứ mệnh – Giá trị cốt lõi"
+        title="Tầm nhìn – Sứ mệnh"
         description="Định hướng phát triển và nền tảng giá trị của Nhà trường"
         breadcrumbs={[
           { label: "Trang chủ", href: "/" },
@@ -39,14 +41,14 @@ export default function TamNhinPage() {
       />
 
       {/* SỨ MỆNH */}
-      <section className="py-12">
-        <div className="mx-auto max-w-7xl px-4 md:px-6">
-          <div className="rounded-3xl border border-[#E5E7EB] bg-white p-8 shadow-sm md:p-10">
-            <h2 className="text-[26px] font-extrabold text-[#1E3A8A]">
+      <section className="py-16">
+        <div className="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8">
+          <div className="rounded-[32px] border border-[#E5E7EB] border-t-[5px] border-t-[#bf1e2e] bg-white p-8 shadow-md md:p-12 lg:p-14">
+            <h2 className="border-l-4 border-[#bf1e2e] pl-5 text-[32px] font-black uppercase text-[#283890] md:text-[36px] lg:text-[40px]">
               SỨ MỆNH VÀ NHỮNG GIÁ TRỊ CỐT LÕI
             </h2>
 
-            <p className="mt-4 leading-8 text-[#4B5563]">
+            <p className="mt-6 text-[16px] leading-[1.8] text-[#4B5563] lg:text-[18px]">
               Trường Cán bộ Quản lý Giáo dục TP.Hồ Chí Minh duy trì và nâng cao
               vị trí của mình với tư cách là một trung tâm uy tín hàng đầu cấp
               quốc gia về đào tạo - bồi dưỡng cán bộ quản lý, công chức, viên
@@ -54,32 +56,37 @@ export default function TamNhinPage() {
               chất lượng theo chuẩn mực cao:
             </p>
 
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
               {suMenhItems.map((item, i) => (
                 <div
                   key={i}
-                  className="flex h-full items-start gap-3 rounded-xl border border-[#EEF2F7] bg-[#F9FAFB] px-5 py-4"
+                  className="group flex h-full items-start gap-4 rounded-2xl border border-[#E5E7EB] bg-[#f8f9fa] px-6 py-5 transition-all duration-300 hover:-translate-y-1 hover:border-[#bf1e2e] hover:bg-white hover:shadow-md"
                 >
-                  <CheckCircle2 className="mt-1 h-5 w-5 shrink-0 text-[#1E3A8A]" />
-                  <p className="text-[14px] leading-7 text-[#4B5563]">{item}</p>
+                  <CheckCircle2 className="mt-1 h-6 w-6 shrink-0 text-[#283890] transition-colors duration-300 group-hover:text-[#bf1e2e]" />
+                  <p className="text-[16px] leading-[1.7] text-[#4B5563] group-hover:text-[#283890]">
+                    {item}
+                  </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 rounded-2xl bg-[#EEF2FF] p-6">
-              <h3 className="font-bold text-[#1E3A8A]">
+            <div className="mt-10 rounded-2xl border-l-[6px] border-[#bf1e2e] bg-[#fecc4f]/20 p-8 md:p-10">
+              <h3 className="text-[20px] font-black uppercase text-[#283890] lg:text-[24px]">
                 Toàn trường là một tập thể:
               </h3>
 
-              <ul className="mt-4 space-y-2 text-[14px] text-[#4B5563]">
-                <li>
-                  • Tham gia vào việc tìm kiếm, ứng dụng và phổ biến kiến thức về
-                  quản lý giáo dục
+              <ul className="mt-5 space-y-4 text-[16px] leading-[1.7] text-[#4B5563] lg:text-[18px]">
+                <li className="flex items-start gap-3">
+                  <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#bf1e2e]" />
+                  <span className="font-bold text-[#283890]">Tham gia vào việc tìm kiếm, ứng dụng và phổ biến kiến thức về quản lý giáo dục.</span>
                 </li>
-                <li>• Khuyến khích hợp tác trong nước và quốc tế</li>
-                <li>
-                  • Thực hiện dân chủ, kỷ cương, tình thương, trách nhiệm và vì
-                  lợi ích của học viên
+                <li className="flex items-start gap-3">
+                  <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#bf1e2e]" />
+                  <span className="font-bold text-[#283890]">Khuyến khích hợp tác trong nước và quốc tế.</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <span className="mt-2.5 h-2 w-2 shrink-0 rounded-full bg-[#bf1e2e]" />
+                  <span className="font-bold text-[#283890]">Thực hiện dân chủ, kỷ cương, tình thương, trách nhiệm và vì lợi ích của học viên.</span>
                 </li>
               </ul>
             </div>
@@ -88,14 +95,14 @@ export default function TamNhinPage() {
       </section>
 
       {/* CHÍNH SÁCH CHẤT LƯỢNG */}
-      <section className="pb-12">
-        <div className="mx-auto max-w-7xl px-4 md:px-6">
-          <div className="rounded-3xl border border-[#E5E7EB] bg-white p-8 shadow-sm md:p-10">
-            <h2 className="text-[26px] font-extrabold text-[#1E3A8A]">
+      <section className="pb-16">
+        <div className="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8">
+          <div className="rounded-[32px] border border-[#E5E7EB] border-t-[5px] border-t-[#283890] bg-white p-8 shadow-md md:p-12 lg:p-14">
+            <h2 className="border-l-4 border-[#bf1e2e] pl-5 text-[32px] font-black uppercase text-[#283890] md:text-[36px] lg:text-[40px]">
               CHÍNH SÁCH CHẤT LƯỢNG
             </h2>
 
-            <p className="mt-4 leading-8 text-[#4B5563]">
+            <p className="mt-6 text-[16px] leading-[1.8] text-[#4B5563] lg:text-[18px]">
               Trường Cán bộ Quản lý Giáo dục TP.Hồ Chí Minh xem việc đảm bảo và
               không ngừng nâng cao chất lượng đào tạo - bồi dưỡng cán bộ quản lý,
               công chức, viên chức nhà nước ngành giáo dục và các đối tượng khác
@@ -103,27 +110,29 @@ export default function TamNhinPage() {
               nhân viên phải thực hiện.
             </p>
 
-            <p className="mt-4 leading-8 text-[#4B5563]">
+            <p className="mt-4 text-[16px] font-bold leading-[1.8] text-[#283890] lg:text-[18px]">
               Lãnh đạo trường và toàn thể giảng viên, cán bộ, nhân viên cam kết
               xây dựng, duy trì và cải tiến liên tục QMS ISO 9001:2000 với những
               điểm chính sau:
             </p>
 
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
               {chinhSachItems.map((item, i) => (
                 <div
                   key={i}
-                  className="rounded-xl border border-[#EEF2F7] p-4 text-[14px] text-[#4B5563]"
+                  className="group rounded-2xl border border-[#E5E7EB] p-6 text-[16px] leading-[1.7] text-[#4B5563] transition-all duration-300 hover:-translate-y-1 hover:border-[#bf1e2e] hover:shadow-md lg:text-[17px]"
                 >
-                  <span className="mr-2 font-bold text-[#1E3A8A]">{i + 1}.</span>
-                  {item}
+                  <span className="mr-3 text-[20px] font-black text-[#bf1e2e] transition-colors group-hover:text-[#283890]">
+                    {i + 1}.
+                  </span>
+                  <span className="group-hover:text-[#283890]">{item}</span>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 space-y-4">
-              <div className="rounded-2xl border border-[#FDE68A] bg-[#FEF9C3] px-6 py-4 text-center">
-                <p className="text-[15px] font-semibold text-[#92400E]">
+            <div className="mt-10">
+              <div className="rounded-2xl bg-[#fecc4f] px-6 py-6 text-center shadow-sm">
+                <p className="text-[18px] font-black uppercase text-[#283890] lg:text-[20px]">
                   Phương châm: Giảng dạy gắn liền với nghiên cứu khoa học và thực
                   tiễn quản lý giáo dục.
                 </p>
@@ -134,30 +143,32 @@ export default function TamNhinPage() {
       </section>
 
       {/* MỤC TIÊU */}
-      <section className="pb-14">
-        <div className="mx-auto max-w-7xl px-4 md:px-6">
-          <div className="rounded-3xl border border-[#E5E7EB] bg-white p-8 shadow-sm md:p-10">
-            <h2 className="text-[26px] font-extrabold text-[#1E3A8A]">
+      <section className="pb-24">
+        <div className="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8">
+          <div className="rounded-[32px] border border-[#E5E7EB] border-t-[5px] border-t-[#fecc4f] bg-white p-8 shadow-md md:p-12 lg:p-14">
+            <h2 className="border-l-4 border-[#bf1e2e] pl-5 text-[32px] font-black uppercase text-[#283890] md:text-[36px] lg:text-[40px]">
               MỤC TIÊU CHẤT LƯỢNG ĐÀO TẠO - BỒI DƯỠNG
             </h2>
 
-            <div className="mt-6 space-y-4">
+            <div className="mt-10 space-y-5">
               {mucTieuItems.map((item, i) => (
                 <div
                   key={i}
-                  className="flex items-start gap-4 rounded-xl border border-[#EEF2F7] p-4"
+                  className="group flex items-start gap-5 rounded-2xl border border-[#E5E7EB] p-6 transition-all duration-300 hover:-translate-y-1 hover:border-[#bf1e2e] hover:shadow-md"
                 >
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1E3A8A] text-sm font-bold text-white">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#fecc4f]/30 text-[18px] font-black text-[#283890] transition-colors duration-300 group-hover:bg-[#bf1e2e] group-hover:text-white">
                     {i + 1}
                   </div>
-                  <p className="text-[14px] leading-7 text-[#4B5563]">{item}</p>
+                  <p className="mt-1 text-[16px] leading-[1.7] text-[#4B5563] group-hover:text-[#283890] lg:text-[18px]">
+                    {item}
+                  </p>
                 </div>
               ))}
             </div>
 
-            <div className="mt-8 space-y-4">
-              <div className="rounded-2xl border border-[#FDE68A] bg-[#FEF9C3] px-6 py-4 text-center">
-                <p className="text-[15px] font-semibold text-[#92400E]">
+            <div className="mt-10">
+              <div className="rounded-2xl bg-[#283890] px-6 py-6 text-center shadow-md">
+                <p className="text-[18px] font-black uppercase tracking-wider text-[#fecc4f] lg:text-[20px]">
                   Lãnh đạo và toàn thể cán bộ cam kết thực hiện các mục tiêu trên
                 </p>
               </div>

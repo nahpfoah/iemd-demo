@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import PageHero from "@/src/components/Pagehero";
+import { ArrowLeft } from "lucide-react";
 
 const rules = [
   "Xuất trình Giấy đi đường, Chứng minh nhân dân hoặc giấy tờ tùy thân hợp lệ cho nhân viên trực (bảo vệ) để làm thủ tục lưu trú.",
@@ -22,12 +25,13 @@ function RuleCard({
   content: string;
 }) {
   return (
-    <li className="flex items-start gap-4 rounded-3xl border border-[#E5EAF3] bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md md:p-6">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#2563EB] text-sm font-bold text-white">
+    <li className="group flex items-start gap-4 rounded-2xl border-2 border-[#E5E7EB] border-l-[6px] border-l-[#283890] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#bf1e2e] hover:shadow-lg md:p-8">
+      {/* Vòng tròn số đếm: Vàng -> Hover Đỏ */}
+      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#fecc4f] text-[18px] font-black text-[#283890] shadow-sm transition-colors duration-300 group-hover:bg-[#bf1e2e] group-hover:text-white">
         {index}
       </div>
 
-      <div className="pt-0.5 text-[16px] leading-8 text-[#374151] md:text-[17px]">
+      <div className="pt-2 text-[16px] leading-[1.7] text-[#4B5563] group-hover:text-[#283890] lg:text-[18px]">
         {content}
       </div>
     </li>
@@ -36,9 +40,10 @@ function RuleCard({
 
 export default function NoiQuyKyTucXaPage() {
   return (
-    <main className="bg-[#F6F8FC]">
+    <main className="bg-[#f8f9fa]">
       <PageHero
-        title="NỘI QUY KÝ TÚC XÁ"
+        title="NỘI QUY NỘI TRÚ"
+        description="Các quy định về sinh hoạt, an ninh trật tự dành cho học viên và khách lưu trú tại Ký túc xá, Nhà khách."
         breadcrumbs={[
           { label: "Trang chủ", href: "/" },
           { label: "Nội trú", href: "/ho-tro-hoc-vien/noi-tru" },
@@ -46,60 +51,73 @@ export default function NoiQuyKyTucXaPage() {
         ]}
       />
 
-      <section className="py-10 md:py-12">
-        <div className="mx-auto max-w-5xl px-4">
-          <div className="overflow-hidden rounded-4xl border border-[#E5EAF3] bg-white shadow-sm">
-            <div className="border-b border-[#EEF2F7] px-6 py-7 md:px-10 md:py-8">
-              <p className="text-sm font-semibold uppercase tracking-[0.08em] text-[#F59E0B]">
-                Nội trú
-              </p>
+      <section className="py-12 lg:py-16">
+        <div className="mx-auto max-w-[1024px] px-4 md:px-6 lg:px-8">
+          <article className="overflow-hidden rounded-[32px] border-2 border-[#E5E7EB] border-t-[6px] border-t-[#283890] bg-white shadow-sm">
+            
+            {/* HEADER BÀI VIẾT */}
+            <div className="border-b-2 border-[#E5E7EB] px-6 py-8 md:px-10 lg:px-14">
+              <div className="mb-4">
+                <span className="inline-block rounded-md bg-[#bf1e2e] px-3 py-1.5 text-[12px] font-black uppercase tracking-wider text-white shadow-sm">
+                  Thông báo / Quy định
+                </span>
+              </div>
 
-              <h1 className="mt-3 text-[28px] font-extrabold leading-tight text-[#1E2A5A] md:text-[36px]">
-                Nội Quy Ký Túc Xá (Nội Trú)
+              <h1 className="text-[28px] font-black uppercase leading-[1.3] text-[#283890] md:text-[36px]">
+                NỘI QUY KÝ TÚC XÁ VÀ NHÀ KHÁCH
               </h1>
 
-              <p className="mt-3 text-[18px] font-semibold text-[#2563EB]">
-                Trường Cán bộ quản lý giáo dục thành phố Hồ Chí Minh
+              <p className="mt-3 text-[16px] font-bold text-[#6B7280] lg:text-[18px]">
+                Trường Cán bộ Quản lý Giáo dục Thành phố Hồ Chí Minh
               </p>
             </div>
 
-            <div className="px-6 py-8 md:px-10 md:py-10">
-              <div className="rounded-3xl bg-[linear-gradient(180deg,#F8FAFF_0%,#EEF4FF_100%)] p-5 md:p-6">
-                <p className="text-[16px] leading-8 text-[#374151] md:text-[17px]">
-                  Đến với ký túc xá và nhà khách Trường Cán bộ quản lý giáo dục
-                  thành phố Hồ Chí Minh, xin quý khách (học viên, sinh viên nội
-                  trú và khách thuê phòng) vui lòng thực hiện một số quy định
-                  sau:
+            {/* CONTENT */}
+            <div className="px-6 py-8 md:px-10 lg:px-14">
+              
+              {/* Lời mở đầu - Khối Vàng Nhạt */}
+              <div className="rounded-2xl border border-[#fde68a] bg-[#fffbeb] p-6 md:p-8">
+                <p className="text-[16px] font-medium leading-[1.8] text-[#283890] lg:text-[18px]">
+                  Đến với Ký túc xá và Nhà khách Trường Cán bộ quản lý giáo dục
+                  Thành phố Hồ Chí Minh, xin Quý khách (học viên, sinh viên nội
+                  trú và khách thuê phòng) vui lòng thực hiện nghiêm túc các quy định
+                  sau đây để đảm bảo môi trường lưu trú văn minh, an toàn:
                 </p>
               </div>
 
-              <ol className="mt-8 space-y-4 md:space-y-5">
+              {/* Danh sách Nội quy */}
+              <ol className="mt-8 space-y-5 lg:mt-10 lg:space-y-6">
                 {rules.map((rule, index) => (
                   <RuleCard key={index} index={index + 1} content={rule} />
                 ))}
               </ol>
 
-              <div className="mt-8 rounded-3xl bg-[#1E2A5A] px-6 py-7 text-center text-white md:px-8">
-                <p className="text-[18px] leading-8 text-white/95 md:text-[19px]">
+              {/* Lời kết - Nền Sáng Chữ Đỏ */}
+              <div className="mt-12 rounded-[24px] border-2 border-[#E5E7EB] bg-[#f8f9fa] px-6 py-8 text-center shadow-sm md:px-10 lg:py-10">
+                <p className="text-[16px] font-medium leading-[1.8] text-[#4B5563] lg:text-[18px]">
                   Ban Quản lý nội trú rất mong nhận được sự hợp tác của quý
                   khách trong việc thực hiện các quy định trên.
                 </p>
 
-                <p className="mt-4 text-[20px] font-bold text-[#FACC15]">
+                {/* Chữ Ban quản lý nội trú màu Đỏ */}
+                <p className="mt-4 text-[20px] font-black uppercase tracking-widest text-[#bf1e2e] lg:text-[22px]">
                   Ban quản lý nội trú
                 </p>
               </div>
 
-              <div className="mt-10">
+              {/* NÚT QUAY LẠI ĐỒNG BỘ */}
+              <div className="mt-12 border-t border-[#E5E7EB] pt-8">
                 <Link
                   href="/ho-tro-hoc-vien/noi-tru"
-                  className="inline-flex items-center gap-2 text-[16px] font-semibold text-[#2563EB] transition hover:gap-3"
+                  className="group inline-flex items-center gap-2 rounded-xl bg-[#f8f9fa] px-6 py-3 text-[16px] font-bold text-[#4B5563] transition hover:bg-[#bf1e2e] hover:text-white"
                 >
-                  ← Quay lại danh sách
+                  <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
+                  Quay lại danh sách
                 </Link>
               </div>
+
             </div>
-          </div>
+          </article>
         </div>
       </section>
     </main>
