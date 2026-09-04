@@ -18,6 +18,7 @@ export default function GiangDuongThongMinhPage() {
     <main className="bg-[#F6F8FC]">
       <PageHero
         title="CƠ SỞ VẬT CHẤT"
+        description="" 
         breadcrumbs={[
           { label: "Trang chủ", href: "/" },
           { label: "Hỗ trợ học viên", href: "/ho-tro-hoc-vien" },

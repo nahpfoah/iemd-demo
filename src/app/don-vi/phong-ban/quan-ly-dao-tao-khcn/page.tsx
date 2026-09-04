@@ -1,113 +1,222 @@
 "use client";
 
-import PageHero from "@/src/components/Pagehero";
+import Link from "next/link";
+import Image from "next/image";
+import { ChevronRight, Home, ArrowRight } from "lucide-react";
 
-export default function PhongDaoTaoPage() {
+// Dữ liệu mẫu cho sidebar Bài viết liên quan
+const relatedUnits = [
+  { title: "Phòng Quản lý Đào tạo và Khoa học công nghệ", href: "/don-vi/phong-ban/quan-ly-dao-tao-khcn" },
+  { title: "Phòng Tài chính – Quản trị", href: "/don-vi/phong-ban/tai-chinh-quan-tri" },
+  { title: "Tạp chí Khoa học Quản lý Giáo dục", href: "/don-vi/phong-ban/tap-chi" },
+  { title: "Khoa Khoa học Quản lý", href: "/don-vi/khoa-chuyen-mon/khoa-hoc-quan-ly" },
+  { title: "Trung tâm Đào tạo và Tư vấn giáo dục", href: "/don-vi/trung-tam/dao-tao-tu-van" },
+  { title: "Trung tâm Ngoại ngữ - Tin học", href: "/don-vi/trung-tam/ngoai-ngu-tin-hoc" },
+];
+
+export default function PhongQuanLyDaoTaoKhcnPage() {
   return (
     <main className="bg-white">
-      <PageHero
-        title="PHÒNG QLĐT & KHCN"
-        description="Quản lý đào tạo, bồi dưỡng và phát triển khoa học công nghệ của Nhà trường"
-        breadcrumbs={[
-          { label: "Trang chủ", href: "/" },
-          { label: "Giới thiệu", href: "/gioi-thieu" },
-          { label: "Phòng QLĐT & KHCN" },
-        ]}
-      />
-
-      <section className="mx-auto max-w-5xl px-4 py-12 md:px-6">
-        {/* CHỨC NĂNG */}
-        <div className="mb-10">
-          <h2 className="mb-4 text-2xl font-extrabold text-[#1E3A8A]">
-            Chức năng
-          </h2>
-
-          <ul className="space-y-3 text-[16px] leading-7 text-[#4B5563]">
-            <li>
-              • Tham mưu Hiệu trưởng quản lý và tổ chức thực hiện công tác đào
-              tạo, bồi dưỡng của Trường.
-            </li>
-            <li>
-              • Tổ chức triển khai công tác đào tạo, bồi dưỡng theo kế hoạch,
-              phân cấp và chỉ đạo của Hiệu trưởng.
-            </li>
-          </ul>
+      
+      {/* breadcumb */}
+      <div className="bg-[#F8FAFC] border-b border-gray-100 py-3 md:py-4">
+        <div className="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8">
+          <nav className="flex text-[14px] md:text-[15px] text-[#4B5563]">
+            <ol className="flex items-center space-x-1.5 md:space-x-2 overflow-x-auto whitespace-nowrap scrollbar-hide">
+              <li>
+                <Link href="/" className="flex items-center hover:text-[#283890] transition-colors">
+                  <Home className="mb-0.5 mr-1.5 h-4 w-4" />
+                  Trang chủ
+                </Link>
+              </li>
+              <li><ChevronRight className="h-4 w-4 text-gray-400" /></li>
+              <li>
+                <Link href="/don-vi" className="hover:text-[#283890] transition-colors">
+                  Đơn vị
+                </Link>
+              </li>
+              <li><ChevronRight className="h-4 w-4 text-gray-400" /></li>
+              <li>
+                <Link href="/don-vi/phong-ban" className="hover:text-[#283890] transition-colors">
+                  Phòng ban
+                </Link>
+              </li>
+              <li><ChevronRight className="h-4 w-4 text-gray-400" /></li>
+              <li className="font-semibold text-[#bf1e2e]">
+                Phòng Quản lý Đào tạo và Khoa học công nghệ
+              </li>
+            </ol>
+          </nav>
         </div>
+      </div>
 
-        {/* NHIỆM VỤ */}
-        <div>
-          <h2 className="mb-4 text-2xl font-extrabold text-[#1E3A8A]">
-            Nhiệm vụ
-          </h2>
+      <article className="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8 py-10 lg:py-16 text-[#333333]">
+        <div className="grid gap-10 lg:grid-cols-[1fr_360px] xl:grid-cols-[1fr_400px]">
+          
+          <div className="min-w-0">
+            
+            {/* TIÊU ĐỀ TRANG */}
+            <div className="mb-8">
+              <h1 className="text-[26px] font-black uppercase tracking-tight text-[#283890] md:text-[32px]">
+                PHÒNG QUẢN LÝ ĐÀO TẠO VÀ KHOA HỌC CÔNG NGHỆ
+              </h1>
+              <div className="mt-4 flex gap-2">
+                <div className="h-1.5 w-12 rounded-full bg-[#bf1e2e]"></div>
+                <div className="h-1.5 w-4 rounded-full bg-[#fecc4f]"></div>
+              </div>
+            </div>
 
-          <ul className="space-y-4 text-[16px] leading-7 text-[#4B5563]">
-            <li>
-              • Tham mưu Hiệu trưởng cụ thể hóa và triển khai thực hiện các văn
-              bản, quy định của Nhà nước về công tác đào tạo, bồi dưỡng thuộc
-              trách nhiệm của Trường.
-            </li>
+            {/* HÌNH ẢNH ĐẠI DIỆN PHÒNG BAN */}
+            <div className="mb-10 w-full overflow-hidden rounded-md bg-gray-100">
+              <div className="relative aspect-[16/9] w-full">
+                <Image 
+                  src="/images/tin tuc 7/anh_6.jpg" 
+                  alt="Tập thể Phòng Quản lý Đào tạo và Khoa học công nghệ" 
+                  fill
+                  className="object-cover"
+                />
+              </div>
+            </div>
 
-            <li>
-              • Phối hợp với các đơn vị có liên quan tham mưu Hiệu trưởng xây
-              dựng các chương trình, tài liệu đào tạo, bồi dưỡng của Trường. Chủ
-              trì phối hợp với Phòng Khoa học công nghệ và Hợp tác quốc tế; các
-              Khoa, Bộ môn lập hồ sơ trình Bộ Giáo dục và Đào tạo xin phép tổ
-              chức thực hiện các chương trình đào tạo, bồi dưỡng theo quy định.
-            </li>
+            <div className="space-y-10 text-[16px] leading-[1.8] text-justify">
 
-            <li>
-              • àm đầu mối xác định nhu cầu đào tạo, bồi dưỡng của các địa
-              phương. Xây dựng kế hoạch đào tạo, bồi dưỡng dài hạn và hàng năm
-              của Trường trình Hiệu trưởng ban hành. Chủ động thông báo kế hoạch
-              đào tạo, bồi dưỡng, chiêu sinh kịp thời và đề xuất bổ sung, điều
-              chỉnh kế hoạch khi cần thiết.
-            </li>
+              {/* 1. GIỚI THIỆU / LÃNH ĐẠO */}
+              <section>
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF4CC] text-[15px] font-black text-[#283890]">
+                    1
+                  </div>
+                  <h2 className="text-[18px] font-bold uppercase text-[#283890]">
+                    Giới thiệu
+                  </h2>
+                </div>
+                <div className="space-y-3 pl-11">
+                  <p><span className="font-semibold text-[#111111]">Trưởng phòng:</span> TS. GVC Đinh Thị Kim Loan</p>
+                  <div>
+                    <p className="font-semibold text-[#111111]">Phó Trưởng phòng:</p>
+                    <ul className="list-disc list-inside mt-1 ml-4 space-y-1">
+                      <li>TS. GVC Phạm Thị Tuyết Minh</li>
+                      <li>ThS. CVC Nguyễn Chí Thanh</li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
 
-            <li>
-              • Chủ trì liên hệ với các địa phương, cơ sở giáo dục và tham mưu
-              Hiệu trưởng phát triển hợp tác, ký kết, tổ chức thực hiện và thanh
-              lý các hợp đồng liên kết đào tạo, bồi dưỡng.
-            </li>
+              {/* 2. CHỨC NĂNG */}
+              <section>
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF4CC] text-[15px] font-black text-[#283890]">
+                    2
+                  </div>
+                  <h2 className="text-[18px] font-bold uppercase text-[#283890]">
+                    Chức năng
+                  </h2>
+                </div>
+                <div className="space-y-3 pl-11 text-[#111111]">
+                  <p>
+                    - Tham mưu cho Hiệu trưởng tổ chức thực hiện hoạt động đào tạo, bồi dưỡng; khoa học công nghệ; hợp tác quốc tế; khảo thí và đảm bảo chất lượng giáo dục; phát triển chương trình, tài liệu phục vụ đào tạo, bồi dưỡng và quản lý học viên của Trường.
+                  </p>
+                  <p>
+                    - Tổ chức thực hiện các nội dung tại Khoản 1 điều này theo quy định của pháp luật, phân cấp quản lý hiện hành, kế hoạch được lãnh đạo trường phê duyệt.
+                  </p>
+                </div>
+              </section>
 
-            <li>
-              • Chủ trì phối hợp với các với các đơn vị có liên quan tham mưu
-              Hiệu trưởng xây dựng định mức thu và nội dung chi về hoạt động đào
-              tạo, bồi dưỡng.
-            </li>
+              {/* 3. NHIỆM VỤ */}
+              <section>
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF4CC] text-[15px] font-black text-[#283890]">
+                    3
+                  </div>
+                  <h2 className="text-[18px] font-bold uppercase text-[#283890]">
+                    Nhiệm vụ
+                  </h2>
+                </div>
+                <div className="space-y-3 pl-11 text-[#111111]">
+                  <p>1. Công tác đào tạo, bồi dưỡng</p>
+                  <p>2. Công tác phát triển chương trình, tài liệu đào tạo, bồi dưỡng</p>
+                  <p>3. Công tác quản lý học viên</p>
+                  <p>4. Công tác khảo thí</p>
+                  <p>5. Công tác đảm bảo chất lượng giáo dục</p>
+                  <p>6. Hoạt động khoa học công nghệ</p>
+                  <p>7. Hoạt động hợp tác quốc tế</p>
+                  <p>8. Các nhiệm vụ khác:</p>
+                </div>
+              </section>
 
-            <li>
-              • Phối hợp với các đơn vị trong và ngoài Trường xây dựng mạng lưới
-              các cơ sở thực tế, thực tập, thực hành cho công tác đào tạo, bồi
-              dưỡng của Trường.
-            </li>
+              {/* 4. LIÊN HỆ */}
+              <section className="mt-12 pt-8 border-t border-gray-100">
+                <div className="mb-4 flex items-center gap-3">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#FFF4CC] text-[15px] font-black text-[#283890]">
+                    4
+                  </div>
+                  <h2 className="text-[18px] font-bold uppercase text-[#283890]">
+                    Liên hệ
+                  </h2>
+                </div>
+                <div className="space-y-2 pl-11 text-[16px] leading-[1.6]">
+                  <p><span className="font-semibold text-[#111111]">Địa chỉ:</span> Số 7-9, Nguyễn Bỉnh Khiêm, Phường Sài Gòn, Thành phố Hồ Chí Minh.</p>
+                  <p><span className="font-semibold text-[#111111]">Điện thoại:</span> 028 39103049</p>
+                  <div>
+                    <span className="font-semibold text-[#111111]">Email Liên hệ:</span>
+                    <ul className="list-disc list-inside mt-1 ml-4 space-y-1">
+                      <li>Trưởng phòng: <a href="mailto:dtkloan@iemh.edu.vn" className="text-[#0068FF] hover:underline">dtkloan@iemh.edu.vn</a></li>
+                      <li>PTP. Tuyết Minh: <a href="mailto:pttminh@iemh.edu.vn" className="text-[#0068FF] hover:underline">pttminh@iemh.edu.vn</a></li>
+                      <li>PTP. Chí Thanh: <a href="mailto:ncthanh@iemh.edu.vn" className="text-[#0068FF] hover:underline">ncthanh@iemh.edu.vn</a></li>
+                    </ul>
+                  </div>
+                </div>
+              </section>
+            </div>
+          </div>
 
-            <li>
-              • Căn cứ kế hoạch phân công giảng dạy và mời giảng của từng Khoa,
-              Bộ môn để tổng hợp, tư vấn cho Hiệu trưởng việc phân công giảng
-              dạy và mời giảng trong toàn Trường. Chủ động cung cấp thông tin
-              cho Trung tâm Thông tin – Thư viện in ấn tài liệu học tập phục vụ
-              các lớp học. Xây dựng lịch giảng dạy, học tập và cử viên chức phụ
-              trách quản lý lớp trình Hiệu trưởng quyết định. Duyệt, phân công
-              chấm tổng thu hoạch. Thống kê giờ dạy theo từng học kỳ chuyển
-              Phòng Kế hoạch - Tài chính tính tiền dạy thêm, mời giảng.
-            </li>
+          {/* SIDEBAR BÀI VIẾT LIÊN QUAN */}
+          <aside className="relative hidden lg:block">
+            <div className="sticky top-28 rounded-3xl border border-gray-200 border-t-[6px] border-t-[#bf1e2e] bg-white p-6 shadow-sm lg:p-8">
+              
+              <h3 className="mb-6 flex items-center gap-2 border-b border-gray-100 pb-4 text-[20px] font-black uppercase tracking-tight text-[#283890]">
+                Bài viết liên quan
+              </h3>
 
-            <li>
-              • Tổ chức quản lý và điều hành kế hoạch giảng dạy, học tập (giảng
-              dạy của giảng viên, học tập của học viên, công tác thực tế, thực
-              tập…). Phối hợp Trung tâm Khảo thí và Đảm bảo chất lượng giáo dục
-              và đào tạo xây dựng kế hoạch tổ chức các kỳ kiểm tra, thi cuối
-              khóa.
-            </li>
+              <div className="flex flex-col gap-5">
+                {relatedUnits.map((item, index) => (
+                  <Link 
+                    key={index} 
+                    href={item.href}
+                    className="group flex items-start gap-4 transition-colors"
+                  >
+                    <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-gray-100 xl:h-[72px] xl:w-[72px]">
+                      <Image 
+                        src="/images/tin tuc 7/anh_6.jpg" 
+                        alt={item.title}
+                        fill
+                        className="object-cover transition-transform duration-500 group-hover:scale-110"
+                      />
+                    </div>
+                    <div className="flex flex-1 flex-col justify-center">
+                      <h4 className="line-clamp-3 text-[14px] font-bold leading-snug text-[#333333] transition-colors group-hover:text-[#bf1e2e] xl:text-[12px]">
+                        {item.title}
+                      </h4>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+              
+              <div className="mt-8 border-t border-gray-100 pt-6 text-center">
+                <Link 
+                  href="/don-vi"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#bf1e2e] px-6 py-2.5 text-[14px] font-bold text-[#bf1e2e] transition-all hover:-translate-y-0.5 hover:bg-[#bf1e2e] hover:text-white"
+                >
+                  Xem thêm
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
 
-            <li>
-              • Quản lý, lưu trữ và bảo mật hồ sơ giảng dạy, học tập; quản lý và
-              cấp phát chứng chỉ, chứng nhận theo quy chế của Bộ Giáo dục và Đào
-              tạo và quy định của Trường
-            </li>
-          </ul>
+            </div>
+          </aside>
+
         </div>
-      </section>
+      </article>
     </main>
   );
 }

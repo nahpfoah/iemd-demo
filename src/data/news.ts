@@ -7,7 +7,7 @@ export type NewsItem = {
 
 export const newsList: NewsItem[] = [
   {
-    slug: "nang-tam-nang-luc-cong-bo-quoc-te-tai-truong-quan-ly-giao-duc-thanh-pho-ho-chi-minh",
+    slug: "nang-tam-nang-luc-cong-bo-quoc-te-tai-truong-quan-ly-can-bo-giao-duc-thanh-pho-ho-chi-minh",
     title:
       "Nâng tầm năng lực công bố quốc tế tại Trường Cán bộ quản lý giáo dục TP.HCM",
     date: "14/04/2026",

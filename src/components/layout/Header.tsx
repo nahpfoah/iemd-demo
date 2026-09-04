@@ -2,17 +2,19 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Search, Menu, ChevronDown } from "lucide-react";
+import { Menu, ChevronDown, ExternalLink } from "lucide-react";
 import { usePathname } from "next/navigation";
 
 type DropdownItem = {
   label: string;
   href: string;
+  isExternal?: boolean;
 };
 
 type NavItem = {
   label: string;
   href: string;
+  isExternal?: boolean;
   dropdown?: DropdownItem[];
 };
 
@@ -29,13 +31,10 @@ const navItems: NavItem[] = [
       { label: "Ban lãnh đạo", href: "/gioi-thieu/ban-lanh-dao" },
     ],
   },
-  {
-    label: "Đào tạo",
-    href: "/dao-tao",
-  },
+  { label: "Chiêu sinh", href: "/chieu-sinh" },
   {
     label: "Đơn vị",
-    href: "/don-vi",
+    href: "/#",
     dropdown: [
       { label: "Phòng ban", href: "/don-vi/phong-ban" },
       { label: "Khoa chuyên môn", href: "/don-vi/khoa-chuyen-mon" },
@@ -47,13 +46,16 @@ const navItems: NavItem[] = [
     href: "/ho-tro-hoc-vien",
     dropdown: [
       { label: "Nội trú", href: "/ho-tro-hoc-vien/noi-tru" },
-      {
-        label: "Cơ sở vật chất",
-        href: "/ho-tro-hoc-vien/co-so-vat-chat",
-      },
+      { label: "Cơ sở vật chất", href: "/ho-tro-hoc-vien/co-so-vat-chat" },
+      { label: "Đăng ký dịch vụ", href: "/ho-tro-hoc-vien/dang-ky-dich-vu" },
     ],
   },
   { label: "Tin tức", href: "/tin-tuc" },
+  { 
+    label: "Tạp chí", 
+    href: "http://tapchikhqlgd.edu.vn/",
+    isExternal: true 
+  },
   { label: "Liên hệ", href: "/lien-he" },
 ];
 
@@ -66,132 +68,113 @@ export default function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white shadow-sm">
-      <div className="border-b-2 border-[#E5E7EB]">
-        {/* ĐÃ SỬA: Thay max-w-7xl thành max-w-[1440px] và thêm lg:px-8 để thẳng hàng tuyệt đối với body */}
-        <div className="mx-auto flex h-24 max-w-[1440px] items-center justify-between gap-6 px-4 md:px-6 lg:px-8">
+    <header className="sticky top-0 z-50 flex flex-col bg-white shadow-sm">
+      <div className="border-b border-gray-100 py-3 lg:py-5">
+        <div className="mx-auto flex max-w-[1440px] items-center justify-between px-4 md:px-6 lg:px-8">
           
-          {/* LOGO */}
-          <Link href="/" className="group flex shrink-0 items-center gap-3">
-            <div className="flex h-16 w-16 items-center justify-center overflow-hidden rounded-full border-2 border-[#E5E7EB] bg-white transition-colors group-hover:border-[#283890]">
+          {/* CỘT TRÁI (LOGO) */}
+          <div className="flex shrink-0 w-[60px] justify-start sm:w-[70px] lg:w-[100px]">
+            <Link href="/" className="relative h-14 w-14 sm:h-16 sm:w-16 lg:h-[85px] lg:w-[85px]">
               <Image
                 src="/images/LOGO-01.jpg"
                 alt="Logo IEMH"
-                width={100}
-                height={40}
+                fill
                 className="object-contain"
+                priority
               />
-            </div>
+            </Link>
+          </div>
 
-            <div className="leading-none">
-              <p className="max-w-[320px] text-[17px] font-black leading-[1.1] text-[#283890] transition-colors group-hover:text-[#bf1e2e]">
+          {/* CỘT GIỮA (TÊN TRƯỜNG) */}
+          <div className="flex flex-1 flex-col items-center justify-center px-2 text-center sm:px-4">
+            <Link href="/" className="group flex flex-col items-center">
+              <h2 className="mb-1 text-[11px] font-black uppercase tracking-[0.1em] text-[#bf1e2e] sm:text-[14px] md:text-[16px] lg:text-[20px] xl:text-[22px]">
+                BỘ GIÁO DỤC VÀ ĐÀO TẠO
+              </h2>
+              <h1 className="text-[12px] font-black uppercase leading-[1.3] tracking-tight text-[#283890] transition-colors group-hover:text-[#bf1e2e] sm:whitespace-nowrap sm:text-[16px] lg:text-[24px] xl:text-[28px]">
                 TRƯỜNG CÁN BỘ QUẢN LÝ GIÁO DỤC
-              </p>
-              <p className="mt-1.5 text-[11px] font-bold uppercase tracking-[0.08em] text-[#6B7280]">
+              </h1>
+              <h1 className="text-[12px] font-black uppercase leading-[1.3] tracking-tight text-[#283890] transition-colors group-hover:text-[#bf1e2e] sm:whitespace-nowrap sm:text-[16px] lg:text-[24px] xl:text-[28px]">
                 THÀNH PHỐ HỒ CHÍ MINH
-              </p>
-            </div>
-          </Link>
+              </h1>
+            </Link>
+          </div>
 
-          {/* NAV DESKTOP */}
-          <nav className="hidden flex-1 items-center justify-center gap-2 xl:flex">
+          {/* CỘT PHẢI (MENU MOBILE) */}
+          <div className="flex shrink-0 w-[60px] justify-end sm:w-[70px] lg:w-[100px]">
+            <button
+              aria-label="Mở menu"
+              className="flex h-10 w-10 items-center justify-center rounded-lg border border-gray-200 bg-white transition-colors hover:border-[#283890] xl:hidden"
+            >
+              <Menu className="h-5 w-5 text-[#283890]" />
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <div className="hidden border-b-2 border-gray-100 bg-white xl:block">
+        <div className="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8">
+          <nav className="flex items-center justify-center gap-1 2xl:gap-3">
             {navItems.map((item) => {
-              const active = isActive(item.href);
+              const active = !item.isExternal && isActive(item.href);
               const hasDropdown = !!item.dropdown;
 
               return (
-                <div key={item.label} className="group relative h-full">
+                <div key={item.label} className="group relative">
                   {hasDropdown ? (
                     <button
                       type="button"
-                      className={`relative flex h-24 items-center gap-1 px-3 text-[15px] font-bold uppercase tracking-tight transition-colors duration-300 ${
-                        active
-                          ? "text-[#bf1e2e]"
-                          : "text-[#283890] hover:text-[#bf1e2e]"
+                      className={`relative flex h-[52px] items-center gap-1.5 px-3 text-[14px] font-bold uppercase tracking-tight transition-colors duration-300 2xl:px-4 2xl:text-[15px] ${
+                        active ? "text-[#bf1e2e]" : "text-[#283890] hover:text-[#bf1e2e]"
                       }`}
                     >
                       <span className="whitespace-nowrap">{item.label}</span>
-
-                      <ChevronDown
-                        className={`h-4 w-4 translate-y-px transition-colors duration-300 ${
-                          active
-                            ? "text-[#bf1e2e]"
-                            : "text-[#283890] group-hover:text-[#bf1e2e]"
-                        }`}
-                      />
-
-                      {/* Vạch kẻ Đỏ ở dưới khi hover/active */}
-                      <span
-                        className={`absolute bottom-0 left-0 h-1 rounded-t-md bg-[#bf1e2e] transition-all duration-300 ${
-                          active ? "w-full" : "w-0 group-hover:w-full"
-                        }`}
-                      />
+                      <ChevronDown className={`h-4 w-4 transition-transform duration-300 group-hover:rotate-180 ${active ? "text-[#bf1e2e]" : "text-[#283890] group-hover:text-[#bf1e2e]"}`} />
+                      <span className={`absolute bottom-0 left-0 h-[3px] rounded-t-md bg-[#bf1e2e] transition-all duration-300 ${active ? "w-full" : "w-0 group-hover:w-full"}`} />
                     </button>
+                  ) : item.isExternal ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="relative flex h-[52px] items-center gap-1.5 px-3 text-[14px] font-bold uppercase tracking-tight text-[#283890] transition-colors duration-300 hover:text-[#bf1e2e] 2xl:px-4 2xl:text-[15px]"
+                    >
+                      <span className="whitespace-nowrap">{item.label}</span>
+                      <ExternalLink className="h-3.5 w-3.5 opacity-60" />
+                      <span className="absolute bottom-0 left-0 h-[3px] w-0 rounded-t-md bg-[#bf1e2e] transition-all duration-300 group-hover:w-full" />
+                    </a>
                   ) : (
                     <Link
                       href={item.href}
-                      className={`relative flex h-24 items-center gap-1 px-3 text-[15px] font-bold uppercase tracking-tight transition-colors duration-300 ${
-                        active
-                          ? "text-[#bf1e2e]"
-                          : "text-[#283890] hover:text-[#bf1e2e]"
+                      className={`relative flex h-[52px] items-center px-3 text-[14px] font-bold uppercase tracking-tight transition-colors duration-300 2xl:px-4 2xl:text-[15px] ${
+                        active ? "text-[#bf1e2e]" : "text-[#283890] hover:text-[#bf1e2e]"
                       }`}
                     >
                       <span className="whitespace-nowrap">{item.label}</span>
-
-                      {/* Vạch kẻ Đỏ ở dưới khi hover/active */}
-                      <span
-                        className={`absolute bottom-0 left-0 h-1 rounded-t-md bg-[#bf1e2e] transition-all duration-300 ${
-                          active ? "w-full" : "w-0 group-hover:w-full"
-                        }`}
-                      />
+                      <span className={`absolute bottom-0 left-0 h-[3px] rounded-t-md bg-[#bf1e2e] transition-all duration-300 ${active ? "w-full" : "w-0 group-hover:w-full"}`} />
                     </Link>
                   )}
 
-                  {/* DROPDOWN MENU */}
-                  {hasDropdown ? (
-                    <div className="pointer-events-none absolute left-0 top-full z-50 min-w-64 translate-y-2 opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100">
-                      {/* Thêm viền đỏ mí trên (border-t-[3px]) để đồng bộ thiết kế */}
-                      <div className="overflow-hidden rounded-xl border border-[#E5E7EB] border-t-[3px] border-t-[#bf1e2e] bg-white p-2 shadow-lg">
+                  {hasDropdown && (
+                    <div className="pointer-events-none absolute left-0 top-full z-50 min-w-[260px] translate-y-2 opacity-0 transition-all duration-300 group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:opacity-100">
+                      <div className="overflow-hidden rounded-xl border border-gray-200 border-t-[4px] border-t-[#bf1e2e] bg-white p-2.5 shadow-[0_10px_40px_rgba(0,0,0,0.08)]">
                         {item.dropdown!.map((subItem) => (
                           <Link
                             key={subItem.href}
                             href={subItem.href}
-                            className="block rounded-lg px-4 py-3 text-[14px] font-bold text-[#283890] transition-colors hover:bg-[#fef2f2] hover:text-[#bf1e2e]"
+                            className="block rounded-lg px-4 py-3 text-[14px] font-bold text-[#283890] transition-colors hover:bg-[#F8FAFC] hover:text-[#bf1e2e] 2xl:text-[15px]"
                           >
                             {subItem.label}
                           </Link>
                         ))}
                       </div>
                     </div>
-                  ) : null}
+                  )}
                 </div>
               );
             })}
           </nav>
-
-          {/* RIGHT ACTION BUTTONS */}
-          <div className="hidden shrink-0 items-center gap-4 xl:flex">
-            {/* Nút Tìm kiếm (Hover ra màu Vàng) */}
-            <button
-              aria-label="Tìm kiếm"
-              className="group flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#E5E7EB] bg-white text-[#283890] transition-all duration-300 hover:border-[#fecc4f] hover:bg-[#fecc4f]"
-            >
-              <Search className="h-5 w-5 transition-transform group-hover:scale-110" />
-            </button>
-
-            {/* Nút Call to Action Đỏ */}
-            <button className="rounded-lg bg-[#bf1e2e] px-6 py-2.5 text-[15px] font-bold text-white transition-all duration-300 hover:bg-[#9e1826] hover:shadow-md">
-              Đăng ký học
-            </button>
-          </div>
-
-          {/* MOBILE MENU TRIGGER */}
-          <button
-            aria-label="Mở menu"
-            className="flex h-11 w-11 items-center justify-center rounded-lg border-2 border-[#E5E7EB] bg-white transition-colors hover:border-[#283890] xl:hidden"
-          >
-            <Menu className="h-6 w-6 text-[#283890]" />
-          </button>
         </div>
       </div>
     </header>

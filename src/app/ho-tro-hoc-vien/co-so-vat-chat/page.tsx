@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import PageHero from "@/src/components/Pagehero";
-import { ChevronRight } from "lucide-react";
+import { ChevronRight, Home } from "lucide-react";
 
 const posts = [
   {
@@ -11,7 +10,7 @@ const posts = [
     title:
       "Phòng Quản trị - Thiết bị tổ chức tọa đàm: “Công tác quản lý nội trú, cơ sở vật chất và y tế của Trường Cán bộ quản lý giáo dục TP. Hồ Chí Minh trong bối cảnh mới”",
     desc: "Thực hiện chương trình công tác năm học 2018-2019 của Trường Cán bộ quản lý giáo dục Thành phố Hồ Chí Minh, chiều ngày 19/12/2018, tại phòng hội thảo B, Phòng Quản trị - Thiết bị tổ chức tọa đàm...",
-    img: "/images/tin tuc 7/anh_6.jpg", // Cập nhật đường dẫn ảnh mẫu
+    img: "/images/tin tuc 7/anh_6.jpg",
   },
   {
     slug: "cham-soc-suc-khoe-dinh-ky",
@@ -58,35 +57,41 @@ function FacilityListItem({
   img: string;
 }) {
   return (
-    <div className="group flex flex-col gap-6 rounded-[24px] border-2 border-[#E5E7EB] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#bf1e2e] hover:shadow-lg md:flex-row md:items-center lg:gap-8 lg:p-8">
-      {/* KHOẢNG ẢNH: Dùng Image component và aspect ratio chuẩn */}
-      <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden rounded-xl bg-[#f4f5f7] md:w-[280px] lg:w-[360px]">
+    <div className="group flex flex-col gap-6 border-b border-gray-200 py-6 last:border-0 hover:bg-gray-50/50 sm:flex-row sm:items-start lg:gap-10 lg:py-8">
+      
+      {/* HÌNH THU NHỎ (THUMBNAIL) */}
+      <Link 
+        href={`/ho-tro-hoc-vien/co-so-vat-chat/${slug}`}
+        className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-gray-100 sm:w-[280px] lg:w-[380px] xl:w-[420px]"
+      >
         <Image
           src={img}
           alt={title}
           fill
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
-      </div>
+      </Link>
 
       {/* NỘI DUNG */}
-      <div className="flex min-w-0 flex-1 flex-col justify-center">
-        <h3 className="line-clamp-2 text-[20px] font-black uppercase leading-[1.4] tracking-tight text-[#283890] transition-colors duration-300 group-hover:text-[#bf1e2e] lg:text-[24px]">
-          {title}
-        </h3>
-
-        <p className="mt-4 line-clamp-3 text-[16px] leading-[1.7] text-[#4B5563] lg:text-[17px]">
+      <div className="flex flex-1 flex-col xl:pr-16">
+        <Link href={`/ho-tro-hoc-vien/co-so-vat-chat/${slug}`}>
+          <h3 className="text-[18px] font-bold leading-[1.4] text-[#283890] transition-colors duration-300 group-hover:text-[#bf1e2e] md:text-[20px] lg:text-[22px] xl:text-[24px]">
+            {title}
+          </h3>
+        </Link>
+        
+        <p className="mt-3 line-clamp-3 text-[15px] leading-relaxed text-[#4B5563] lg:text-[16px] xl:text-[17px]">
           {desc}
         </p>
 
-        {/* NÚT BẤM */}
-        <div className="mt-8 flex justify-start md:justify-end">
+        {/* LINK XEM CHI TIẾT */}
+        <div className="mt-4 mt-auto pt-2">
           <Link
             href={`/ho-tro-hoc-vien/co-so-vat-chat/${slug}`}
-            className="inline-flex items-center gap-2 rounded-xl bg-[#bf1e2e] px-6 py-3 text-[15px] font-bold text-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:bg-[#9e1826] hover:shadow-md"
+            className="inline-flex items-center gap-1.5 text-[14px] font-semibold text-[#bf1e2e] transition-colors hover:text-[#9e1826] md:text-[15px]"
           >
             Xem chi tiết
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-4 w-4" strokeWidth={2.5} />
           </Link>
         </div>
       </div>
@@ -96,62 +101,76 @@ function FacilityListItem({
 
 export default function CoSoVatChatPage() {
   return (
-    <main className="bg-[#f8f9fa]">
-      <PageHero
-        title="CƠ SỞ VẬT CHẤT"
-        description="Thông tin chi tiết và hình ảnh thực tế về hệ thống cơ sở vật chất, trang thiết bị phục vụ học tập và lưu trú tại Trường."
-        breadcrumbs={[
-          { label: "Trang chủ", href: "/" },
-          { label: "Hỗ trợ học viên", href: "/ho-tro-hoc-vien" },
-          { label: "Cơ sở vật chất" },
-        ]}
-      />
-
-      {/* DANH SÁCH BÀI VIẾT (CARDS) */}
-      <section className="py-16 lg:py-24">
+    <main className="bg-white">
+      
+      {/* BREADCRUMB BAR */}
+      <div className="border-b border-gray-100 bg-[#F8FAFC] py-3 md:py-4">
         <div className="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-8">
-          
-          <div className="mb-10 border-l-4 border-[#bf1e2e] pl-5">
-            <h2 className="text-[32px] font-black uppercase tracking-tight text-[#283890] md:text-[36px] lg:text-[40px]">
-              THÔNG TIN & HÌNH ẢNH
-            </h2>
-            <div className="mt-3 flex items-center gap-3">
-              <div className="h-1.5 w-12 rounded-full bg-[#bf1e2e]" />
-              <div className="h-1.5 w-4 rounded-full bg-[#fecc4f]" />
-            </div>
-          </div>
-
-          <div className="space-y-6 lg:space-y-8">
-            {posts.map((item) => (
-              <FacilityListItem
-                key={item.slug}
-                slug={item.slug}
-                title={item.title}
-                desc={item.desc}
-                img={item.img}
-              />
-            ))}
-          </div>
-
-          {/* PHÂN TRANG (PAGINATION) */}
-          <div className="mt-16 flex flex-col items-center justify-center gap-4 sm:flex-row sm:justify-between border-t-2 border-[#E5E7EB] pt-8">
-            <span className="text-[15px] font-medium text-[#6B7280]">
-              Hiển thị 1 - 6 của 6 kết quả
-            </span>
-
-            <div className="flex items-center gap-2">
-              <span className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-xl bg-[#283890] text-[16px] font-bold text-white shadow-md transition-transform hover:-translate-y-1">
-                1
-              </span>
-              {/* Nếu có trang 2, 3 thì render ở đây */}
-              {/* <span className="flex h-12 w-12 cursor-pointer items-center justify-center rounded-xl border-2 border-[#E5E7EB] bg-white text-[16px] font-bold text-[#4B5563] transition-colors hover:border-[#283890] hover:text-[#283890]">
-                2
-              </span> */}
-            </div>
-          </div>
-
+          <nav className="flex text-[14px] text-[#4B5563] md:text-[15px]">
+            <ol className="scrollbar-hide flex items-center space-x-1.5 overflow-x-auto whitespace-nowrap md:space-x-2">
+              <li>
+                <Link href="/" className="flex items-center transition-colors hover:text-[#283890]">
+                  <Home className="mb-0.5 mr-1.5 h-4 w-4" />
+                  Trang chủ
+                </Link>
+              </li>
+              <li><ChevronRight className="h-4 w-4 text-gray-400" /></li>
+              <li>
+                <Link href="/ho-tro-hoc-vien" className="transition-colors hover:text-[#283890]">
+                  Hỗ trợ học viên
+                </Link>
+              </li>
+              <li><ChevronRight className="h-4 w-4 text-gray-400" /></li>
+              <li className="font-semibold text-[#bf1e2e]">
+                Cơ sở vật chất
+              </li>
+            </ol>
+          </nav>
         </div>
-      </section>
+      </div>
+
+      {/* MAIN CONTENT */}
+      <article className="mx-auto max-w-[1440px] px-4 py-10 md:px-6 lg:px-8 lg:py-16">
+        
+        {/* HEADER SECTION */}
+        <div className="mb-8 lg:mb-10">
+          <h2 className="text-[24px] font-bold uppercase tracking-tight text-[#283890] md:text-[28px]">
+            Cơ sở vật chất
+          </h2>
+          <div className="mt-3 h-[3px] w-16 bg-[#bf1e2e]"></div>
+          <p className="mt-4 max-w-4xl text-[16px] leading-relaxed text-[#4B5563]">
+            Thông tin chi tiết và hình ảnh thực tế về hệ thống cơ sở vật chất, trang thiết bị phục vụ học tập và lưu trú tại Trường.
+          </p>
+        </div>
+
+        {/* DANH SÁCH BÀI VIẾT (LIST) */}
+        <div className="flex flex-col">
+          {posts.map((item) => (
+            <FacilityListItem
+              key={item.slug}
+              slug={item.slug}
+              title={item.title}
+              desc={item.desc}
+              img={item.img}
+            />
+          ))}
+        </div>
+
+        {/* PHÂN TRANG (PAGINATION) */}
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-gray-200 pt-6 sm:flex-row lg:mt-12">
+          <span className="text-[14px] text-[#6B7280]">
+            Hiển thị 1 - 6 của 6 kết quả
+          </span>
+
+          <div className="flex items-center gap-2">
+            <span className="flex h-9 w-9 cursor-pointer items-center justify-center bg-[#283890] text-[14px] font-bold text-white transition-colors hover:bg-[#1a2560]">
+              1
+            </span>
+            {/* Vùng chừa sẵn cho Trang 2, 3 nếu có thêm dữ liệu sau này */}
+          </div>
+        </div>
+
+      </article>
     </main>
   );
 }

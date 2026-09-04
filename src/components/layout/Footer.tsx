@@ -25,8 +25,8 @@ export default function Footer() {
                   className="h-full w-full object-contain rounded-full"
                 />
               </div>
-              <h3 className="text-[20px] font-black uppercase leading-[1.2] text-white lg:text-[22px]">
-                TRƯỜNG CÁN BỘ QUẢN LÝ<br />GIÁO DỤC TP.HCM
+              <h3 className="text-[20px] font-black uppercase leading-[1.2] text-white lg:text-[18px]">
+                TRƯỜNG CÁN BỘ QUẢN LÝ GIÁO DỤC TP.HCM
               </h3>
             </div>
             
@@ -110,11 +110,11 @@ export default function Footer() {
                   Biểu mẫu / Tài liệu
                 </Link>
               </li>
-              <li>
+              {/* <li>
                 <Link href="/ho-tro-hoc-vien/hoi-dap" className="transition-colors hover:text-[#fecc4f]">
                   Hỏi đáp (FAQ)
                 </Link>
-              </li>
+              </li> */}
             </ul>
           </div>
 
@@ -135,20 +135,32 @@ export default function Footer() {
                 <div className="flex flex-col">
                   <span className="font-bold text-white">Phòng Hành chính:</span>
                   <span>(028) 3829 1718</span>
-                  <span className="mt-2 font-bold text-white">Tư vấn tuyển sinh:</span>
-                  <span>0829 84 88 89 - 0764 14 79 79</span>
                 </div>
               </li>
-
               <li className="flex items-start gap-3">
                 <Mail className="mt-1 h-5 w-5 shrink-0 text-[#fecc4f]" />
                 <a href="mailto:cbql.hcm@iemh.edu.vn" className="transition-colors hover:text-[#fecc4f]">
                   cbql.hcm@iemh.edu.vn
                 </a>
               </li>
+              <li className="flex items-start gap-3">
+                <Phone className="mt-1 h-5 w-5 shrink-0 text-[#fecc4f]" />
+                <div className="flex flex-col">
+                  <span className="mt-2 font-bold text-white">Tư vấn tuyển sinh:</span>
+                  <span>0906431586 - 0906697586 </span>
+                  <span>0901890586 - 0906994586</span>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <Mail className="mt-1 h-5 w-5 shrink-0 text-[#fecc4f]" />
+                <a href="mailto:tuyensinhiemh@iemh.edu.vn" className="transition-colors hover:text-[#fecc4f]">
+                  tuyensinhiemh@iemh.edu.vn
+                </a>
+              </li>
             </ul>
           </div>
         </div>
+
 
         {/* LINE PHÂN CÁCH */}
         <div className="mt-16 mb-8 h-px w-full bg-white/10" />
