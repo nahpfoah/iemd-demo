@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// 1. BẢNG KHÓA HỌC (Lưu trữ 51 khóa học)
+model Course {
+  id              Int      @id @default(autoincrement())
+  title           String   // Tên khóa học
+  desc            String   // Mô tả ngắn
+  targetAudience  String[] // Đối tượng học (Lưu dạng mảng danh sách)
+  objectives      String[] // Mục tiêu
+  content         String[] // Nội dung chương trình
+  duration        String   // Thời gian học
+  price           String   // Học phí
+  note            String   // Ghi chú (VD: Cấp chứng chỉ)
+  type            String   // ONLINE hoặc OFFLINE
+  status          String   @default("open") // open: Đang tuyển sinh, coming: Sắp khai giảng
+  category        String   // Nhóm chương trình
+  image           String   // Link ảnh đại diện
+  orderId         String? // Id thanh toán
+  // Mối liên kết: 1 khóa học sẽ có nhiều lớp học và nhiều người đăng ký
+  classes         Class[]
+  registrations   Registration[]
+}
+
+// 2. BẢNG LỚP HỌC 
+
+model Class {
+  id          String   @id @default(uuid())
+  name        String   // Tên lớp (VD: Lớp TVDH K1)
+  startDate   String   // Ngày khai giảng
+  schedule    String   // Lịch học (Thứ 7 - CN)
+  slots       String   // Số chỗ (VD: 25/40 chỗ)
+  
+  // Liên kết với bảng Khóa học
+  courseId    Int
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+}
+
+
+// 3. BẢNG ĐĂNG KÝ (Hứng dữ liệu từ Form)
+
+model Registration {
+  id          Int      @id @default(autoincrement())
+  fullName    String   // Họ và tên
+  phone       String   // Số điện thoại
+  email       String?  // Email (Có thể để trống)
+  unit        String?  // Đơn vị công tác
+  regType     String   // Loại đăng ký (Cá nhân / Nhóm)
+  status      String   @default("CHỜ THANH TOÁN") // Trạng thái xử lý
+  createdAt   DateTime @default(now()) // Tự động lưu ngày giờ đăng ký
+
+  // Liên kết: Học viên này đăng ký khóa nào?
+  courseId    Int
+  course      Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+}

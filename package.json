@@ -9,9 +9,12 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@prisma/client": "5.22.0",
+    "dotenv": "^18.0.5",
     "framer-motion": "^12.38.0",
     "lucide-react": "^1.8.0",
     "next": "^16.2.7",
+    "prisma": "5.22.0",
     "react": "19.2.4",
     "react-dom": "19.2.4"
   },
@@ -21,9 +24,9 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.2.3",
-    "stylelint": "^17.8.0",
-    "stylelint-config-tailwindcss": "^1.0.1",
+    "eslint-config-next": "^14.2.35",
+    "stylelint": "^7.7.0",
+    "stylelint-config-tailwindcss": "^0.0.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

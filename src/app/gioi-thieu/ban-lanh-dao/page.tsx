@@ -141,9 +141,7 @@ export default function BanLanhDaoPage() {
           </p>
         </div>
 
-        {/* ========================================================= */}
         {/* DANH SÁCH LÃNH ĐẠO */}
-        {/* ========================================================= */}
         <div className="space-y-8 lg:space-y-12">
           <LeaderCard
             name="TS. GVCC VŨ QUẢNG"

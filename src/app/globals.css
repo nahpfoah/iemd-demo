@@ -40,3 +40,21 @@ body {
 .info-hover {
   @apply transition-colors duration-200 cursor-pointer hover:text-[#2563EB];
 }
+
+@keyframes partner-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(calc(-50% - 12px));
+  }
+}
+
+.animate-partner-marquee {
+  animation: partner-marquee 30s linear infinite;
+}
+
+/* Tạm dừng hiệu ứng khi di chuột vào */
+.animate-partner-marquee:hover {
+  animation-play-state: paused;
+}
